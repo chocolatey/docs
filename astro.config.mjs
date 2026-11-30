@@ -328,7 +328,7 @@ export default defineConfig({
         '/docs/how-to-mount-an-iso-in-chocolatey-package': '/en-us/guides/create/mount-an-iso-in-chocolatey-package/',
         '/docs/how-to-parse-package-parameters-argument': '/en-us/guides/create/parse-packageparameters-argument/',
         '/docs/how-to-recompile-packages': '/en-us/guides/create/recompile-packages/',
-        '/docs/how-to-setup-internal-package-repository': '/en-us/guides/organizations/automate-package-internalization/',
+        '/docs/how-to-setup-internal-package-repository': '/en-us/guides/organizations/organizational-automation-solution/',
         '/docs/how-to-setup-offline-installation': '/en-us/guides/organizations/organizational-deployment-guide/',
         '/docs/how-to-set-up-chocolatey-server': '/en-us/guides/organizations/set-up-chocolatey-server/',
         '/docs/how-to-change-cache': '/en-us/guides/usage/change-cache/',
