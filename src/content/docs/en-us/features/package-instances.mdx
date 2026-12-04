@@ -1,0 +1,387 @@
+---
+order: 210
+xref: package-instances
+title: Package Instances (C4B)
+description: Install the same package more than once on one machine, each under its own name
+---
+import Callout from '@choco-astro/components/Callout.astro';
+import Xref from '@components/Xref.astro';
+
+> Install the same package more than once on one machine, give each copy a name, and manage each one on its own.
+
+Chocolatey CLI normally lets you install one copy of a package. Installing it again either does nothing or upgrades the copy you already have. That is the right behavior for most software, but it does not suit software that you want to run more than once, for example:
+
+* A Windows service that you install once for each customer, environment, or region, each with its own settings.
+* An application that supports several named installs side by side, such as a database server with named instances.
+* Two versions of a tool that you need on the same machine at the same time.
+
+With Chocolatey for Business (C4B) and Package Instances, you can install the same package several times, give each install a name of your choice, and install, upgrade, pin, and uninstall each one without touching the others.
+
+## What Is a Package Instance?
+
+A package instance is an install of a package that you identify with a name. Each instance has its own folder, its own package information, its own pins, and its own upgrade path.
+
+Without instances, installing a package twice gives you one copy:
+
+```powershell
+choco install myservice --yes
+choco install myservice --yes
+```
+
+That is one copy of `myservice`, in `lib\myservice`. With instances, you give each copy a name:
+
+```powershell
+choco install myservice --instance="'east'" --yes
+choco install myservice --instance="'west'" --yes
+```
+
+That is two copies, in `lib-instances\myservice\east` and `lib-instances\myservice\west`.
+
+### Three Ideas To Remember
+
+* **The package opts in.** Only a package that declares `supportsInstances` in its nuspec file can be installed as an instance. See [Make Your Package Support Instances](#make-your-package-support-instances).
+* **Chocolatey CLI manages the package, and the package manages the software.** Chocolatey CLI keeps each instance apart on disk. What makes one instance different from another is up to the package, usually its package parameters, or its install script reading the instance name from `$env:ChocolateyPackageInstance`.
+* **Instances are opt-in everywhere.** Commands such as `list`, `outdated`, and `upgrade` ignore instances unless you add `--include-instances`, so existing scripts and automation keep working exactly as before.
+
+## Requirements
+
+* Chocolatey CLI (`chocolatey` package) v2.8.0+.
+* Chocolatey for Business (C4B) Edition.
+* Chocolatey Licensed Extension (`chocolatey.extension` package) v9.0.0+.
+
+<Callout type="info">
+    Package Instances is a Business edition feature. On a lower license, `choco install`, `choco upgrade`, and `choco uninstall` refuse the `--instance` option with a message that says so, and nothing is changed. The other commands do not recognize the Package Instances options on a lower license, so they are not applied.
+</Callout>
+
+## Usage
+
+The examples below use a package called `myservice` that supports instances, and an ordinary package called `mypackage`.
+
+### Install Instances
+
+Give each install a name with `--instance`:
+
+```powershell
+choco install myservice --instance="'east'" --yes
+choco install myservice --instance="'west'" --yes
+```
+
+Each install names its instance in the output:
+
+```text
+myservice (instance 'east') v1.0.0
+myservice (instance 'east') package files install completed. Performing other installation steps.
+myservice v1.0.0 installed.
+Skipping shim creation for instance 'east' of myservice - shims are shared (bin\<exe>) and would collide between instances, so a package's executables are not shimmed for instance installs.
+ The install of myservice (instance 'east') was successful.
+```
+
+Instances do not get shims in `bin`, because a shim is named after the executable and two instances of one package would collide. Chocolatey CLI skips them and says so. A package that needs a tool should call it by its full path.
+
+An instance and an ordinary install of one package do not mix. You cannot install a package with `--instance` while it is installed without one, and the other way round:
+
+```text
+mypackage is already installed without an instance.
+ Uninstall it first (`choco uninstall mypackage`) before installing it as an instance.
+```
+
+### List Instances
+
+By default, `choco list` shows ordinary packages only, and tells you that instances exist:
+
+```powershell
+choco list
+```
+
+```text
+mypackage 1.0.0
+1 packages installed. (2 instances are installed but not shown; use --include-instances to show them.)
+```
+
+Add `--include-instances` to see them:
+
+```powershell
+choco list --include-instances
+```
+
+```text
+mypackage 1.0.0
+myservice 1.0.0 (instance 'east')
+myservice 1.0.0 (instance 'west')
+3 packages installed.
+```
+
+Instances are hidden by default because the `--limit-output` format is read by other tools. Showing instance rows only when you ask for them keeps those tools working. With `--include-instances`, the limited output gains an Instance column after the id, which is empty for an ordinary package:
+
+```powershell
+choco list --include-instances --limit-output --include-headers
+```
+
+```text
+Id|Instance|Version
+mypackage||1.0.0
+myservice|east|1.0.0
+myservice|west|1.0.0
+```
+
+### Upgrade Instances
+
+Upgrade one instance by naming it. The package's own scripts run for that instance only, so the other instances keep running at their current version:
+
+```powershell
+choco upgrade myservice --instance="'east'" --yes
+```
+
+An ordinary `choco upgrade all` never touches instances. Add `--include-instances` to include them. Pinned instances are skipped, as pinned packages always are:
+
+```powershell
+choco upgrade all --include-instances --yes
+```
+
+```text
+myservice (instance 'east') v2.0.0 is the latest version available based on your source(s).
+myservice (instance 'west') is pinned. Skipping pinned package.
+```
+
+### See What Is Outdated
+
+`choco outdated --include-instances` reports each instance against its own installed version. The output describes the Instance column in its heading:
+
+```powershell
+choco outdated --include-instances
+```
+
+```text
+Outdated Packages
+ Output is Id | Instance | Version | Available Version | Pinned
+mypackage||1.0.0|2.0.0|false
+myservice|east|1.0.0|3.0.0|false
+myservice|west|2.0.0|3.0.0|false
+```
+
+### Pin Instances
+
+A pin stops an instance from being upgraded. Pin one instance, or every instance of a package with `--instance="'all'"`:
+
+```powershell
+choco pin add --name="'myservice'" --instance="'west'"
+choco pin add --name="'myservice'" --instance="'all'"
+choco pin list --include-instances
+```
+
+If you leave out `--instance`, Chocolatey CLI stops you, because the package name alone does not say which instance you mean:
+
+```text
+myservice cannot be pinned as it is an instance package. It is installed as instance(s): east, west.
+ Specify which to pin, e.g. `choco pin add --name="'myservice'" --instance="'east'"` (or `--instance="'all'"`).
+```
+
+### Export and Recreate Instances
+
+`choco export` writes instances to a `packages.config` file only when you add `--include-instances`. Each instance carries an `instance` attribute:
+
+```powershell
+choco export --include-instances --include-version-numbers --output-file-path="'C:\instances.config'"
+```
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<packages>
+  <package id="mypackage" version="1.0.0" />
+  <package id="myservice" instance="east" version="1.0.0" />
+  <package id="myservice" instance="west" version="1.0.0" />
+</packages>
+```
+
+Installing from that file creates each instance again, which is a convenient way to build the same set of instances on another machine:
+
+```powershell
+choco install C:\instances.config --yes
+```
+
+### Uninstall Instances
+
+Remove one instance, or every instance of a package with `--instance="'all'"`:
+
+```powershell
+choco uninstall myservice --instance="'east'" --yes
+choco uninstall myservice --instance="'all'" --yes
+```
+
+As with `pin`, the package name on its own is refused while instances exist:
+
+```text
+myservice is installed as instance(s): east, west.
+ Specify which to remove, e.g. `choco uninstall myservice --instance="'east'"` (or `--instance="'all'"`).
+```
+
+The value `--instance="'all'"` means every instance there is, so it succeeds quietly when there are none. Naming a specific instance that is not installed is an error.
+
+## Dependencies
+
+A package that you install as an instance can depend on other packages. The rules are the same as for any package, with one addition to protect your instances:
+
+* The instance goes in `lib-instances`. Its dependencies are ordinary packages in `lib`, even when a dependency also supports instances, and they are shared with everything else that needs them.
+* Uninstalling an instance leaves its dependencies installed, as uninstalling any package does.
+* There is one copy of each dependency. A change that would leave it at a version an installed instance does not accept is refused, and nothing is changed.
+
+For example, if one instance needs `mypackage` at exactly version 1.0.0, and another needs it at 2.0.0, the second install is refused. Chocolatey CLI says which instance holds the dependency and what to do about it:
+
+```text
+Unable to install myservice-two 1.0.0 (instance 'two'): it needs mypackage [2.0.0], but mypackage is shared and these installed instances need a different version:
+  myservice-one (instance 'one') 1.0.0 needs mypackage [1.0.0]
+Uninstall those instances, or use a version of myservice-two that accepts the version they need.
+```
+
+Upgrading the shared dependency yourself is refused in the same way, and the message names the instance that needs the current version. Remove that instance, and the change is allowed.
+
+## Make Your Package Support Instances
+
+Making a package instance-aware takes two small steps.
+
+First, declare support in the nuspec file, in the `metadata` section:
+
+```xml
+<supportsInstances>true</supportsInstances>
+```
+
+Second, make your install and uninstall scripts use the instance name wherever two instances would otherwise collide. Chocolatey CLI sets `$env:ChocolateyPackageInstance` for the scripts of an instanced package, and it is empty for an ordinary install:
+
+```powershell
+# chocolateyInstall.ps1
+$instance = $env:ChocolateyPackageInstance
+$serviceName = "myservice-$instance"
+$dataFolder  = Join-Path $env:ProgramData "myservice\$instance"
+```
+
+A few points to keep in mind:
+
+* Build the package with a version of Chocolatey CLI that includes Package Instances. An older version drops the `supportsInstances` field without a warning, and the package then looks as if it does not support instances.
+* Give each instance its own service names, folders, ports, and registry keys. Chocolatey CLI separates the package files, not what your software does outside them.
+* Call tools by their full path, because instances do not get shims.
+* The package is responsible for what makes instances different. Often this is a package parameter, such as `--package-parameters="'/Port:8081'"`, together with `$env:ChocolateyPackageInstance` for naming.
+
+### Create a Sample Package
+
+To try the feature without a real package, you can create a small one that supports instances. It writes a data folder and a settings file named after the instance, which stands in for the service names, folders, and settings that a real package would create. Use an elevated PowerShell window, on a machine with the requirements above.
+
+1. Create a folder for the package, with a `tools` folder inside it:
+
+    ```powershell
+    New-Item -ItemType Directory -Path .\myservice\tools -Force
+    Set-Location .\myservice
+    ```
+
+1. Create `myservice.nuspec` in the `myservice` folder. The `supportsInstances` element is what allows the package to be installed with `--instance`:
+
+    ```xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+      <metadata>
+        <id>myservice</id>
+        <version>1.0.0</version>
+        <authors>Example Author</authors>
+        <description>A sample package that supports Package Instances.</description>
+        <supportsInstances>true</supportsInstances>
+      </metadata>
+    </package>
+    ```
+
+1. Create `tools\chocolateyInstall.ps1`. It builds a name from the instance and creates a folder and a settings file for that instance:
+
+    ```powershell
+    $ErrorActionPreference = 'Stop'
+
+    # Empty for an ordinary install, the name given to --instance otherwise.
+    $instance = $env:ChocolateyPackageInstance
+    $name = if ($instance) { "myservice-$instance" } else { 'myservice' }
+
+    # Each instance gets its own data folder and settings file.
+    $dataFolder = Join-Path $env:ProgramData $name
+    New-Item -ItemType Directory -Path $dataFolder -Force | Out-Null
+    Set-Content -Path (Join-Path $dataFolder 'settings.txt') -Value "Name=$name"
+
+    Write-Host "$name is set up in $dataFolder"
+    ```
+
+1. Create `tools\chocolateyUninstall.ps1`. It removes only the folder that belongs to the instance being uninstalled:
+
+    ```powershell
+    $ErrorActionPreference = 'Stop'
+
+    $instance = $env:ChocolateyPackageInstance
+    $name = if ($instance) { "myservice-$instance" } else { 'myservice' }
+
+    Remove-Item -Path (Join-Path $env:ProgramData $name) -Recurse -Force -ErrorAction SilentlyContinue
+    ```
+
+1. Build the package with `choco pack`, using a version of Chocolatey CLI that includes Package Instances. The new `myservice.1.0.0.nupkg` appears in the same folder:
+
+    ```powershell
+    choco pack
+    ```
+
+1. Install it twice, using the current folder as the source, then list the instances:
+
+    ```powershell
+    choco install myservice --instance="'east'" --source="'$PWD'" --yes
+    choco install myservice --instance="'west'" --source="'$PWD'" --yes
+    choco list --include-instances
+    ```
+
+    Each install names its instance and runs your script for that instance only:
+
+    ```text
+    myservice (instance 'east') v1.0.0
+    myservice (instance 'east') package files install completed. Performing other installation steps.
+    myservice-east is set up in C:\ProgramData\myservice-east
+    ```
+
+    You now have two instance folders, `lib-instances\myservice\east` and `lib-instances\myservice\west`, no `lib\myservice` folder, and the data folders `C:\ProgramData\myservice-east` and `C:\ProgramData\myservice-west`.
+
+1. Remove both instances, which also runs your uninstall script for each one:
+
+    ```powershell
+    choco uninstall myservice --instance="'all'" --yes
+    ```
+
+You can then use the sample package with every example on this page.
+
+## Options and Switches
+
+The following commands accept the instance options. See each command for the full list of options.
+
+| Command | Instance Option | What It Does |
+| --- | --- | --- |
+| <Xref title="install" value="choco-command-install" /> | `--instance=<name>` | Installs the package as a named instance. An entry in a `packages.config` file can carry an `instance` attribute. |
+| <Xref title="upgrade" value="choco-command-upgrade" /> | `--instance=<name>`, `--include-instances` | Upgrades one instance, or with `upgrade all`, every instance as well. Pinned instances are skipped. |
+| <Xref title="uninstall" value="choco-command-uninstall" /> | `--instance=<name>`, `--instance="'all'"` | Removes one instance, or all instances of the package. The package name alone is refused while instances exist. |
+| <Xref title="pin" value="choco-command-pin" /> | `--instance=<name>`, `--instance="'all'"`, `--include-instances` | Pins one or all instances. `pin list` shows instance pins only with `--include-instances`. |
+| <Xref title="list" value="choco-command-list" /> | `--include-instances` | Shows instances after the ordinary packages. |
+| <Xref title="outdated" value="choco-command-outdated" /> | `--include-instances` | Reports each outdated instance against its own installed version. |
+| <Xref title="info" value="choco-command-info" /> | `--instance=<name>` | Shows the details of one installed instance. |
+| <Xref title="export" value="choco-command-export" /> | `--include-instances` | Writes instances to `packages.config` with an `instance` attribute. |
+| <Xref title="download" value="choco-command-download" /> | `--include-instances` | With `--installed-packages`, downloads each instance at its installed version. Instances at one version share one file. |
+| <Xref title="optimize" value="choco-command-optimize" /> | `--include-instances` | Runs <Xref title="Package Reducer" value="package-reducer" /> over instances as well as ordinary packages. |
+
+## Limitations
+
+* A package must declare support. A package without `supportsInstances` is refused when you ask for an instance.
+* Each instance has its own state. Pins, package information, backups, and failed installs are kept per instance, so a failure in one instance does not affect another.
+* Instances are not shimmed, and they are not listed in Programs and Features. The `choco sync` command does not see them.
+* Upgrades behave like package upgrades. Options such as `--ignore-pinned`, `--ignore-dependencies`, and `--except`, and remembered package parameters, work for instances as they do for packages.
+* Reporting instances to Chocolatey Central Management is not currently supported. This is tracked in [issue 471](https://github.com/chocolatey/chocolatey-licensed-issues/issues/471).
+
+## FAQ
+
+### How do I take advantage of this feature?
+
+You must have a [Business edition of Chocolatey](https://chocolatey.org/compare), with Chocolatey CLI v2.8.0+ and Chocolatey Licensed Extension v9.0.0+ installed. Business editions are great for organizations that need to manage the total software management lifecycle.
+
+### Can I install any package as an instance?
+
+No. The package must declare `supportsInstances` in its nuspec file. See [Make Your Package Support Instances](#make-your-package-support-instances) if you maintain the package.
+
+### Will my existing scripts change?
+
+No. Instances are opt-in everywhere. Without `--instance` or `--include-instances`, the output and behavior of every command stay exactly as they were.
