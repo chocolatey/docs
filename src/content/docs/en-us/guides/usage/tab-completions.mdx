@@ -93,7 +93,7 @@ allcommands=(
     '--noop'
     '--online'
     '--proxy='''
-    '--proxy-bypass-list'
+    '--proxy-bypass-list='''
     '--proxy-bypass-on-local'
     '--proxy-password='''
     '--proxy-user='''
@@ -141,6 +141,9 @@ feature=(
     '--name='''
     $allcommands
 )
+help=(
+    $allcommands
+)
 info=(
     '--cert='''
     '--certpassword='''
@@ -170,7 +173,7 @@ install=(
     '--exit-when-reboot-detected'
     '--force-dependencies'
     '--forcex86'
-    '--ignore-checksum'
+    '--ignore-checksums'
     '--ignore-dependencies'
     '--ignore-detected-reboot'
     '--ignore-package-exit-codes'
@@ -356,7 +359,7 @@ upgrade=(
     '--fail-on-not-installed'
     '--fail-on-unfound'
     '--forcex86'
-    '--ignore-checksum'
+    '--ignore-checksums'
     '--ignore-dependencies'
     '--ignore-detected-reboot'
     '--ignore-package-exit-codes'
