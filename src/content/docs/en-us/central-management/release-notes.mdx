@@ -32,13 +32,25 @@ This covers the release notes for the Chocolatey Central Management (`chocolatey
 
 - Please see our [GitHub repository issues](https://github.com/chocolatey/chocolatey-licensed-issues/labels/CentralManagement).
 
+## 0.20.0 (December 9, 2026) \{#v0.20.0}
+
+### Enhancement
+
+- Message processing becomes impossible when a large number of computers are reporting into Chocolatey Central Management service.
+
+### Bug Fixes
+
+- Services/Fact folders are not created with consistent permissions.
+- Timezone options do not include all timezones available in Windows.
+- Session timeout warning is not shown again after being dismissed once.
+
+### Dependency Change
+
+- Upgrade AutoMapper to v16.3.
+
 ## 0.19.0 (October 28, 2026) \{#v0.19.0}
 
 Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/) about this release.
-
-### Bug Fix
-
-- Website Security Policy and Cross-Origin headers not being correctly set.
 
 ### Enhancements
 
@@ -48,6 +60,10 @@ Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/)
 - Valid account determination.
 - Change verbiage in Deployment modal to remove 'and suggested' in the description of the machine contact timeout.
 - Upgrade choco-theme to v2.14.1.
+
+### Bug Fix
+
+- Website Security Policy and Cross-Origin headers not being correctly set.
 
 ## 0.18.0 (September 16, 2026) \{#v0.18.0}
 
