@@ -195,11 +195,12 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
      Version - Specific version of a package to return.
 
      --page=VALUE
-     Page - the 'page' of results to return. Defaults to return all results.
+     Page - the 'page' of results to return. Defaults to return all results. 
+       OBSOLETE - will be removed in v3.0.0.
 
      --page-size=VALUE
      Page Size - the amount of package results to return per page. Defaults 
-       to 25.
+       to 25. OBSOLETE - will be removed in v3.0.0.
 
  -e, --exact
      Exact - Only return packages with this exact name.
@@ -224,6 +225,10 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
      --audit, --showaudit, --show-audit, --show-audit-info
      Show Audit Information - Display auditing information for a package. 
        Available in business editions only. 
+
+     --include-instances
+     Include package instances in the command output. Hidden by default so 
+       existing output is unchanged. Available in business editions only.
 
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 

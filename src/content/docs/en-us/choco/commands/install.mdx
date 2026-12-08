@@ -538,6 +538,15 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
      Pin Reason - Text information about why you are setting a pin. Available 
        in business editions only.
 
+     --instance=VALUE
+     Instance - Install as a named package instance under lib-
+       instances\<id>\<instance>, allowing the same package to be installed 
+       more than once. The package - not Chocolatey - is responsible for what 
+       makes each instance unique (package parameters, install script, 
+       configuration, etc.). A package cannot be installed both with and 
+       without an instance name at the same time. Available in business 
+       editions only.
+
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
        configured to allow this command. This option requires the features for 

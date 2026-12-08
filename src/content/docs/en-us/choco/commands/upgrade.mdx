@@ -513,6 +513,16 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
      Pin Reason - Text information about why you are setting a pin. Available 
        in business editions only.
 
+     --instance=VALUE
+     Instance - Upgrade the named package instance (installed under lib-
+       instances\<id>\<instance>) rather than the default package, leaving 
+       other instances untouched. Available in business editions only.
+
+     --include-instances
+     Include package instances in the command output. Hidden by default so 
+       existing output is unchanged. With 'upgrade all', also upgrades every 
+       installed package instance. Available in business editions only.
+
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
        configured to allow this command. This option requires the features for 

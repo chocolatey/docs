@@ -42,8 +42,12 @@ The following file extensions are removed automatically:
 ~~~
     choco optimize
     choco optimize --reduce-nupkg-only
+    choco optimize --include-instances
 ~~~
 
+
+Package instances are not optimized unless --include-instances is given.
+Available in business editions only.
 
 
 ## See It In Action
@@ -182,6 +186,10 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
 
      --id=VALUE
      Id - The package to optimize
+
+     --include-instances
+     Include package instances in the command output. Hidden by default so 
+       existing output is unchanged. Available in business editions only.
 
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
