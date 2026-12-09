@@ -224,6 +224,12 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
        appends the sources that have been saved into the chocolatey.config file 
        by 'source' command.  Available in 2.3.0+
 
+     --instance=VALUE
+     Instance - Show the details of the named package instance (installed 
+       under lib-instances\<id>\<instance>) rather than the default package. 
+       Only installed packages have instances, so this implies --local-only. 
+       Available in business editions only.
+
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
        configured to allow this command. This option requires the features for 

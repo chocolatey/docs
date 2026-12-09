@@ -195,6 +195,16 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
      Pin Reason - Text information about why you are setting a pin. Available 
        in business editions only.
 
+     --instance=VALUE
+     Instance - Pin the named package instance (installed under lib-
+       instances\<id>\<instance>) rather than the default package. Use 'all' to 
+       pin every installed instance of the package. Defaults to empty. 
+       Available in business editions only.
+
+     --include-instances
+     Include package instances in the command output. Hidden by default so 
+       existing output is unchanged. Available in business editions only.
+
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
        configured to allow this command. This option requires the features for 

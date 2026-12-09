@@ -334,6 +334,14 @@ Includes <Xref title="default options/switches" value="choco-commands" anchor="d
        features. Name used for id must be a match or a wildcard (*) to Display 
        Name in Programs and Features. Available in [licensed editions](https://chocolatey.org/compare) only.
 
+     --instance=VALUE
+     Instance - Uninstall the named package instance (installed under lib-
+       instances\<id>\<instance>) rather than the default package. Use 'all' to 
+       uninstall every installed instance of the package. When a package is 
+       installed as one or more instances, the plain (non-instanced) package id 
+       cannot be uninstalled without specifying an instance. Available in 
+       business editions only.
+
      --use-self-service, --force-self-service
      Force the command to be handled through the self-service when not 
        configured to allow this command. This option requires the features for 
