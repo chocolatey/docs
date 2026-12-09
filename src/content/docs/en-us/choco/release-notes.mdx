@@ -24,6 +24,29 @@ This covers changes for the "chocolatey" and "chocolatey.lib" packages, which ar
 
 <ChocolateyProductDependenciesLink />
 
+## 2.8.0 (December 9, 2026) \{#v2.8.0}
+
+### Deprecated Feature
+
+- Obsolete the --page and --page-size options in the `choco list` command.
+  - See [#3973](https://github.com/chocolatey/choco/issues/3973) by [gep13](https://github.com/gep13).
+
+### Enhancement
+
+- Add extension points to support Package Instances in the Chocolatey Licensed Extension.
+  - See [#3962](https://github.com/chocolatey/choco/issues/3962) by [gep13](https://github.com/gep13), resolved in [!3970](https://github.com/chocolatey/choco/pull/3970) by [gep13](https://github.com/gep13).
+
+### Dependency Change
+
+- [Security] Update bundled 7zip executables to 26.06.
+  - See [#3975](https://github.com/chocolatey/choco/issues/3975) by [AdmiringWorm](https://github.com/AdmiringWorm), resolved in [!3977](https://github.com/chocolatey/choco/pull/3977) by [AdmiringWorm](https://github.com/AdmiringWorm).
+
+### Contributors
+
+2 contributors made this release possible.
+
+<a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> <a href="https://github.com/gep13"><img src="https://avatars.githubusercontent.com/u/1271146?v=4" alt="Profile image for contributor gep13" height="32" width="32"/></a>
+
 ## 2.7.5 (October 28, 2026) \{#v2.7.5}
 
 Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/) about this release.
@@ -39,14 +62,14 @@ Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/)
 
 ### Dependency Change
 
-- Updated the bundled version of 7-zip to 26.05.
+- [Security] Update bundled 7zip executables to 26.05.
   - See [#3945](https://github.com/chocolatey/choco/issues/3945) by [st3phhays](https://github.com/st3phhays), resolved in [!3948](https://github.com/chocolatey/choco/pull/3948) by [vexx32](https://github.com/vexx32).
 
 ### Contributors
 
 7 contributors made this release possible.
 
-<a href="https://github.com/pauby"><img src="https://avatars.githubusercontent.com/u/12760779?v=4" alt="Profile image for contributor pauby" height="32" width="32"/></a> <a href="https://github.com/kruegerkyle95"><img src="https://avatars.githubusercontent.com/u/96922386?v=4" alt="Profile image for contributor kruegerkyle95" height="32" width="32"/></a> <a href="https://github.com/CheneyDu0129"><img src="https://avatars.githubusercontent.com/u/72074750?v=4" alt="Profile image for contributor CheneyDu0129" height="32" width="32"/></a> <a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="Profile image for contributor st3phhays" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="Profile image for contributor alexaveldanez" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?u=8ec5b6fa98338f420e07a34fb154b51b9b1c4ac5&v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> 
+<a href="https://github.com/pauby"><img src="https://avatars.githubusercontent.com/u/12760779?v=4" alt="Profile image for contributor pauby" height="32" width="32"/></a> <a href="https://github.com/kruegerkyle95"><img src="https://avatars.githubusercontent.com/u/96922386?v=4" alt="Profile image for contributor kruegerkyle95" height="32" width="32"/></a> <a href="https://github.com/CheneyDu0129"><img src="https://avatars.githubusercontent.com/u/72074750?v=4" alt="Profile image for contributor CheneyDu0129" height="32" width="32"/></a> <a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="Profile image for contributor st3phhays" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="Profile image for contributor alexaveldanez" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?u=8ec5b6fa98338f420e07a34fb154b51b9b1c4ac5&v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a>
 
 ## 2.7.4 (August 19, 2026) \{#v2.7.4}
 
@@ -61,7 +84,7 @@ Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/)
 
 3 contributors made this release possible.
 
-<a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="Profile image for contributor st3phhays" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="Profile image for contributor alexaveldanez" height="32" width="32"/></a> 
+<a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="Profile image for contributor st3phhays" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="Profile image for contributor alexaveldanez" height="32" width="32"/></a>
 
 
 ## 2.7.3 (June 10, 2026) \{#v2.7.3}
@@ -75,7 +98,7 @@ Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/)
 
 2 contributors made this release possible.
 
-<a href="https://github.com/Kylotan"><img src="https://avatars.githubusercontent.com/u/1117104?v=4" alt="Profile image for contributor Kylotan" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a> 
+<a href="https://github.com/Kylotan"><img src="https://avatars.githubusercontent.com/u/1117104?v=4" alt="Profile image for contributor Kylotan" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a>
 
 ## 2.7.2 (May 13, 2026) \{#v2.7.2}
 
@@ -92,7 +115,7 @@ Read our [blog post](https://blog.chocolatey.org/2026/05/announcing-ccm-0160-cli
 
 1 contributors made this release possible.
 
-<a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?v=4" alt="Profile image for contributor corbob" height="32" width="32"/></a> 
+<a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?v=4" alt="Profile image for contributor corbob" height="32" width="32"/></a>
 
 ## 2.7.1 (April 1, 2026) \{#v2.7.1}
 
@@ -131,7 +154,7 @@ Read our [blog post](https://blog.chocolatey.org/2026/03/announcing-ccm-0150-cli
 
 2 contributors made this release possible.
 
-<a href="https://github.com/gep13"><img src="https://avatars.githubusercontent.com/u/1271146?v=4" alt="Profile image for contributor gep13" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> 
+<a href="https://github.com/gep13"><img src="https://avatars.githubusercontent.com/u/1271146?v=4" alt="Profile image for contributor gep13" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a>
 
 ## 2.6.0 (December 1, 2025) \{#v2.6.0}
 
@@ -157,7 +180,7 @@ Read our [blog post](https://blog.chocolatey.org/2025/12/announcing-cle-260-cle-
 
 8 contributors made this release possible.
 
-<a href="https://github.com/michiexe"><img src="https://avatars.githubusercontent.com/u/42840496?v=4" alt="Profile image for contributor michiexe" height="32" width="32"/></a> <a href="https://github.com/apps/sync-by-unito"><img src="https://avatars.githubusercontent.com/in/64202?v=4" alt="Profile image for contributor sync-by-unito[bot]" height="32" width="32"/></a> <a href="https://github.com/Foadsf"><img src="https://avatars.githubusercontent.com/u/12762442?v=4" alt="Profile image for contributor Foadsf" height="32" width="32"/></a> <a href="https://github.com/DarwinJS"><img src="https://avatars.githubusercontent.com/u/11597190?v=4" alt="Profile image for contributor DarwinJS" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> <a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?u=bd8009614da7d169028f0174b0da798f8d237c51&v=4" alt="Profile image for contributor corbob" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a> <a href="https://github.com/TheCakeIsNaOH"><img src="https://avatars.githubusercontent.com/u/38865330?u=4d84451434721990f6a45023e22debf1c4d79182&v=4" alt="Profile image for contributor TheCakeIsNaOH" height="32" width="32"/></a> 
+<a href="https://github.com/michiexe"><img src="https://avatars.githubusercontent.com/u/42840496?v=4" alt="Profile image for contributor michiexe" height="32" width="32"/></a> <a href="https://github.com/apps/sync-by-unito"><img src="https://avatars.githubusercontent.com/in/64202?v=4" alt="Profile image for contributor sync-by-unito[bot]" height="32" width="32"/></a> <a href="https://github.com/Foadsf"><img src="https://avatars.githubusercontent.com/u/12762442?v=4" alt="Profile image for contributor Foadsf" height="32" width="32"/></a> <a href="https://github.com/DarwinJS"><img src="https://avatars.githubusercontent.com/u/11597190?v=4" alt="Profile image for contributor DarwinJS" height="32" width="32"/></a> <a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="Profile image for contributor AdmiringWorm" height="32" width="32"/></a> <a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?u=bd8009614da7d169028f0174b0da798f8d237c51&v=4" alt="Profile image for contributor corbob" height="32" width="32"/></a> <a href="https://github.com/vexx32"><img src="https://avatars.githubusercontent.com/u/32407840?u=d8213fbf5ef964c29ef7cfda6497c9dddb38cca9&v=4" alt="Profile image for contributor vexx32" height="32" width="32"/></a> <a href="https://github.com/TheCakeIsNaOH"><img src="https://avatars.githubusercontent.com/u/38865330?u=4d84451434721990f6a45023e22debf1c4d79182&v=4" alt="Profile image for contributor TheCakeIsNaOH" height="32" width="32"/></a>
 
 
 ## 2.5.1 (September 3, 2025) \{#v2.5.1}
@@ -298,7 +321,7 @@ Read our [blog post](https://blog.chocolatey.org/2025/07/chocolatey-cli-250-high
 - Rework build process to remove the use of `-unpackself` command - see [#3427](https://github.com/chocolatey/choco/issues/3427).
 - Dependency resolution during install can be slow - see [#3451](https://github.com/chocolatey/choco/issues/3451).
 - Remove historical folder migration logic from `chocolateysetup.psm1` - see [#3501](https://github.com/chocolatey/choco/issues/3501).
-- Updated the bundled version of 7zip to 24.08 - see [#3505](https://github.com/chocolatey/choco/issues/3505).
+- Update bundled 7zip executables to 24.08 - see [#3505](https://github.com/chocolatey/choco/issues/3505).
 - Provide better information through the user agent when querying remote repositories - see [#3526](https://github.com/chocolatey/choco/issues/3526).
 
 ### Documentation
@@ -776,20 +799,33 @@ See this [list](https://github.com/chocolatey/choco/discussions/2995) for known 
 - Fix broken URLs in repository README file - see [#2888](https://github.com/chocolatey/choco/pull/2888).
 - Update package files to reflect current CCR moderation requirements - see [#2920](https://github.com/chocolatey/choco/issues/2920).
 
+## 1.4.9 (December 9, 2026) \{#v1.4.9}
+
+### Dependency Change
+
+- [Security] Update bundled 7zip executables to 26.06.
+  - See [__#3976__](https://github.com/chocolatey/choco/issues/3976) by [AdmiringWorm](https://github.com/AdmiringWorm).
+
+### Contributors
+
+1 contributors made this release possible.
+
+<a href="https://github.com/AdmiringWorm"><img src="https://avatars.githubusercontent.com/u/1474648?v=4" alt="AdmiringWorm" height="32" width="32"/></a>
+
 ## 1.4.8 (October 27, 2026) \{#v1.4.8}
 
 Read our [blog post](https://blog.chocolatey.org/2026/10/october-2026-releases/) about this release.
 
 ### Dependency Change
 
-- Updated the bundled version of 7-zip to 26.05.
+- [Security] Update bundled 7zip executables to 26.05.
   - See [__#3946__](https://github.com/chocolatey/choco/issues/3946) by [st3phhays](https://github.com/st3phhays).
 
-__Contributors__
+### Contributors
 
 1 contributors made this release possible.
 
-<a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="st3phhays" height="32" width="32"/></a> 
+<a href="https://github.com/st3phhays"><img src="https://avatars.githubusercontent.com/u/42750725?v=4" alt="st3phhays" height="32" width="32"/></a>
 
 ## 1.4.7 (August 19, 2026) \{#v1.4.7}
 
@@ -802,7 +838,7 @@ __Contributors__
 
 2 contributors made this release possible.
 
-<a href="https://github.com/gep13"><img src="https://avatars.githubusercontent.com/u/1271146?v=4" alt="gep13" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="alexaveldanez" height="32" width="32"/></a> 
+<a href="https://github.com/gep13"><img src="https://avatars.githubusercontent.com/u/1271146?v=4" alt="gep13" height="32" width="32"/></a> <a href="https://github.com/alexaveldanez"><img src="https://avatars.githubusercontent.com/u/54651125?u=3d238bd6bbc656f6b8a09985276750aae96b884a&v=4" alt="alexaveldanez" height="32" width="32"/></a>
 
 
 ## 1.4.6 (May 13, 2026) \{#v1.4.6}
@@ -814,11 +850,11 @@ Read our [blog post](https://blog.chocolatey.org/2026/05/announcing-ccm-0160-cli
 - Update support branch bundled 7zip executables to v26.01.
   - See [__#3889__](https://github.com/chocolatey/choco/issues/3889) by [corbob](https://github.com/corbob) resolved in [__!3892__](https://github.com/chocolatey/choco/pull/3892) by [corbob](https://github.com/corbob).
 
-__Contributors__
+### Contributors
 
 1 contributors made this release possible.
 
-<a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?v=4" alt="corbob" height="32" width="32"/></a> 
+<a href="https://github.com/corbob"><img src="https://avatars.githubusercontent.com/u/30301021?v=4" alt="corbob" height="32" width="32"/></a>
 
 ## 1.4.5 (March 18, 2026) \{#v1.4.5}
 
