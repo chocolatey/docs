@@ -542,7 +542,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@azure/identity@npm:^4.13.1":
+"@azure/identity@npm:^4.14.1":
   version: 4.14.1
   resolution: "@azure/identity@npm:4.14.1"
   dependencies:
@@ -1781,13 +1781,6 @@ __metadata:
   version: 1.6.0
   resolution: "@jridgewell/sourcemap-codec@npm:1.6.0"
   checksum: 10c0/b5be700e45a775f218589c3466c4ffea630582b4988657652da464e5ab8a7d18bf928ee4fd2363fb346ede4bea9c6ff0bae05a538358c4565ece6199531b5f72
-  languageName: node
-  linkType: hard
-
-"@js-joda/core@npm:^6.0.1":
-  version: 6.1.0
-  resolution: "@js-joda/core@npm:6.1.0"
-  checksum: 10c0/7713d867e08f3f57e368a38820fbdfebe848cb073cf405edfe2ad04c9fcf55d664b07ed331ffd775a4f192aa7888588a4718ca827e29d58c0be093eec1d6c40d
   languageName: node
   linkType: hard
 
@@ -7947,13 +7940,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sprintf-js@npm:^1.1.3":
-  version: 1.1.3
-  resolution: "sprintf-js@npm:1.1.3"
-  checksum: 10c0/09270dc4f30d479e666aee820eacd9e464215cdff53848b443964202bf4051490538e5dd1b42e1a65cf7296916ca17640aebf63dae9812749c7542ee5f288dec
-  languageName: node
-  linkType: hard
-
 "statuses@npm:^2.0.2, statuses@npm:~2.0.2":
   version: 2.0.2
   resolution: "statuses@npm:2.0.2"
@@ -8066,20 +8052,18 @@ __metadata:
   linkType: hard
 
 "tedious@npm:^19.2.2 || ^20.0.0":
-  version: 20.3.0
-  resolution: "tedious@npm:20.3.0"
+  version: 20.5.0
+  resolution: "tedious@npm:20.5.0"
   dependencies:
     "@azure/core-auth": "npm:^1.10.1"
-    "@azure/identity": "npm:^4.13.1"
+    "@azure/identity": "npm:^4.14.1"
     "@azure/keyvault-keys": "npm:^4.10.2"
-    "@js-joda/core": "npm:^6.0.1"
     "@types/node": "npm:>=22"
     bl: "npm:^6.1.4"
     iconv-lite: "npm:^0.7.0"
     js-md4: "npm:^0.3.2"
     native-duplexpair: "npm:^1.0.0"
-    sprintf-js: "npm:^1.1.3"
-  checksum: 10c0/c47831354c18054482b9167339308f1feeda18500c469a93233dcc2536edb88abfe832242cdcf52ae02ec3eeb474b15271a5c01a8a2d9fd6d2ab179c66a9e634
+  checksum: 10c0/e0821bff7664f0a4d188ba862ae6a7ceddbc45bf34901e5147ef9d9f388d27612b7b0af421c61dd901859d83aa37e3f96dfa2a0d73c46fa8ba098c8ecf4f516d
   languageName: node
   linkType: hard
 
