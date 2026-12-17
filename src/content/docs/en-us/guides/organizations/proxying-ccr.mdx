@@ -37,6 +37,10 @@ export const tabs = [
 
 #### Inedo ProGet
 
+<Callout type="info">
+While the free edition of ProGet will allow the caching of Chocolatey packages from the CCR, only paid editions of ProGet allow the caching of metadata, which is what is checked when Chocolatey executes the `choco outdated` command. This means that, even with proxying the CCR, you may still experience blocks for excessive use. We are currently exploring options to address this. For more information on the different types of caching within ProGet, [please refer to their documentation here](https://docs.inedo.com/docs/proget/feeds/connector-overview#connector-caching).
+</Callout>
+
 <table>
     <tr>
         <th>Feed Type</th>
